@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>YouTube Quiz Cards</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f6f7fb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 220px);
+  gap: 20px;
+}
+.card {
+  perspective: 1000px;
+  cursor: pointer;
+}
+.inner {
+  width: 220px;
+  height: 140px;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+.card.flipped .inner {
+  transform: rotateY(180deg);
+}
+.front, .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+}
+.front {
+  background: #5b6cff;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+.back {
+  background: white;
+  color: #333;
+  transform: rotateY(180deg);
+  text-align: center;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+<div class="grid">
+
+  <div class="card" onclick="this.classList.toggle('flipped')">
+    <div class="inner">
+      <div class="front">Чи важлива обкладинка відео?</div>
+      <div class="back">Так! Саме обкладинка впливає на рішення натиснути на відео.</div>
+    </div>
+  </div>
+
+  <div class="card" onclick="this.classList.toggle('flipped')">
+    <div class="inner">
+      <div class="front">Оптимальна тривалість відео?</div>
+      <div class="back">Для освітнього контенту — 5–10 хвилин.</div>
+    </div>
+  </div>
+
+  <div class="card" onclick="this.classList.toggle('flipped')">
+    <div class="inner">
+      <div class="front">Чи потрібен єдиний стиль каналу?</div>
+      <div class="back">Так! Єдиний стиль підвищує впізнаваність каналу.</div>
+    </div>
+  </div>
+
+  <div class="card" onclick="this.classList.toggle('flipped')">
+    <div class="inner">
+      <div class="front">Canva підходить для YouTube?</div>
+      <div class="back">Так! Обкладинки, заставки, титри — усе можна зробити в Canva.</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
